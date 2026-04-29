@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FullStackQuickStart.Core.ViewModels"
+             xmlns:models="using:FullStackQuickStart.Core.Models"
+             mc:Ignorable="d" d:DesignWidth="220" d:DesignHeight="400"
+             x:Class="FullStackQuickStart.Views.PresetListPanel"
+             x:DataType="vm:MainViewModel">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*">
+            <!-- 标题 -->
+            <Border Grid.Row="0" Padding="12,8" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+                <TextBlock Text="预设列表" Classes="h3"/>
+            </Border>
+
+            <!-- 列表 -->
+            <ListBox Grid.Row="1" ItemsSource="{Binding Presets}"
+                     SelectedItem="{Binding SelectedPreset}"
+                     Background="Transparent" BorderThickness="0"
+                     Padding="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="models:ProjectPreset">
+                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                                BorderThickness="0,0,0,1" Padding="12,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- 运行状态指示 -->
+                                <Ellipse Grid.Row="0" Grid.Column="0" Classes="status-running"
+                                         VerticalAlignment="Center" Margin="0,0,8,0"
+                                         IsVisible="{Binding $parent[Window].DataContext.IsRunning}"/>
+                                <Ellipse Grid.Row="0" Grid.Column="0" Classes="status-stopped"
+                                         VerticalAlignment="Center" Margin="0,0,8,0"
+                                         IsVisible="{Binding $parent[Window].DataContext.IsRunning, Converter={x:Static BoolConverters.Not}}"/>
+
+                                <!-- 预设名称 -->
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Name}"
+                                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+
+                                <!-- 类型标签 -->
+                                <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" Spacing="4"
+                                            VerticalAlignment="Center">
+                                    <Border Background="#1565C0" CornerRadius="3" Padding="4,1">
+                                        <TextBlock Text="{Binding BackendType}" FontSize="10" Foreground="White"/>
+                                    </Border>
+                                    <Border Background="#00897B" CornerRadius="3" Padding="4,1">
+                                        <TextBlock Text="{Binding FrontendType}" FontSize="10" Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- dotnet 属性小标签 -->
+                                <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                                            Orientation="Horizontal" Spacing="3" Margin="0,4,0,0">
+                                    <Border Background="#E8A317" CornerRadius="2" Padding="3,1"
+                                            IsVisible="{Binding DotnetSelfContained}">
+                                        <TextBlock Text="SC" FontSize="9" Foreground="White"/>
+                                    </Border>
+                                    <Border Background="#2196F3" CornerRadius="2" Padding="3,1"
+                                            IsVisible="{Binding DotnetSingleFile}">
+                                        <TextBlock Text="1F" FontSize="9" Foreground="White"/>
+                                    </Border>
+                                    <Border Background="#9C27B0" CornerRadius="2" Padding="3,1"
+                                            IsVisible="{Binding DotnetAot}">
+                                        <TextBlock Text="AOT" FontSize="9" Foreground="White"/>
+                                    </Border>
+                                    <Border Background="#F44336" CornerRadius="2" Padding="3,1"
+                                            IsVisible="{Binding DotnetTrimmed}">
+                                        <TextBlock Text="Trim" FontSize="9" Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Border>
+</UserControl>

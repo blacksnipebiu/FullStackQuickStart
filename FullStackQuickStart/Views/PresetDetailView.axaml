@@ -1,0 +1,162 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FullStackQuickStart.Core.ViewModels"
+             xmlns:models="using:FullStackQuickStart.Core.Models"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="280"
+             x:Class="FullStackQuickStart.Views.PresetDetailView"
+             x:DataType="models:ProjectPreset">
+
+    <Design.DataContext>
+        <models:ProjectPreset />
+    </Design.DataContext>
+
+    <Border Classes="card">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+
+            <!-- === 行1: 标题 + 主操作 === -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+                <!-- 运行状态指示灯 -->
+                <Ellipse Grid.Column="0" Classes="status-running" VerticalAlignment="Center" Margin="0,0,8,0"
+                         IsVisible="{Binding $parent[Window].DataContext.IsRunning}"/>
+                <Ellipse Grid.Column="0" Classes="status-stopped" VerticalAlignment="Center" Margin="0,0,8,0"
+                         IsVisible="{Binding $parent[Window].DataContext.IsRunning, Converter={x:Static BoolConverters.Not}}"/>
+
+                <TextBlock Grid.Column="1" Text="{Binding Name, FallbackValue='请选择预设'}"
+                           Classes="h2" VerticalAlignment="Center"/>
+
+                <!-- 主操作：启动/停止 全部 -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                    <Button Content="▶ 启动全部"
+                            Command="{Binding $parent[Window].DataContext.StartAllCommand}"
+                            IsEnabled="{Binding $parent[Window].DataContext.IsRunning, Converter={x:Static BoolConverters.Not}}"
+                            Classes="success"
+                            Padding="14,6"/>
+                    <Button Content="■ 停止全部"
+                            Command="{Binding $parent[Window].DataContext.StopAllCommand}"
+                            IsEnabled="{Binding $parent[Window].DataContext.IsRunning}"
+                            Classes="danger"
+                            Padding="14,6"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- === 行2: 前后端独立控制（卡片内嵌） === -->
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" Margin="0,12,0,0">
+                <!-- 后端控制卡片 -->
+                <Border Classes="card-compact" Margin="0,0,6,0">
+                    <Grid RowDefinitions="Auto,Auto">
+                        <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+                            <Ellipse Classes="status-running" VerticalAlignment="Center" Margin="0,0,6,0"
+                                     IsVisible="{Binding $parent[Window].DataContext.IsBackendRunning}"/>
+                            <Ellipse Classes="status-stopped" VerticalAlignment="Center" Margin="0,0,6,0"
+                                     IsVisible="{Binding $parent[Window].DataContext.IsBackendRunning, Converter={x:Static BoolConverters.Not}}"/>
+                            <TextBlock Grid.Column="1" Text="后端" Classes="h3" VerticalAlignment="Center"/>
+                        </Grid>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4" Margin="0,6,0,0">
+                            <Button Content="▶ 启动" Classes="success small"
+                                    Command="{Binding $parent[Window].DataContext.StartBackendCommand}"
+                                    IsEnabled="{Binding $parent[Window].DataContext.IsBackendRunning, Converter={x:Static BoolConverters.Not}}"/>
+                            <Button Content="■ 停止" Classes="danger small"
+                                    Command="{Binding $parent[Window].DataContext.StopBackendCommand}"
+                                    IsEnabled="{Binding $parent[Window].DataContext.IsBackendRunning}"/>
+                            <Button Content="发布" Classes="warning small"
+                                    Command="{Binding $parent[Window].DataContext.PublishBackendCommand}"
+                                    IsEnabled="{Binding $parent[Window].DataContext.IsPublishing, Converter={x:Static BoolConverters.Not}}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 前端控制卡片 -->
+                <Border Classes="card-compact" Margin="6,0,0,0">
+                    <Grid RowDefinitions="Auto,Auto">
+                        <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+                            <Ellipse Classes="status-running" VerticalAlignment="Center" Margin="0,0,6,0"
+                                     IsVisible="{Binding $parent[Window].DataContext.IsFrontendRunning}"/>
+                            <Ellipse Classes="status-stopped" VerticalAlignment="Center" Margin="0,0,6,0"
+                                     IsVisible="{Binding $parent[Window].DataContext.IsFrontendRunning, Converter={x:Static BoolConverters.Not}}"/>
+                            <TextBlock Grid.Column="1" Text="前端" Classes="h3" VerticalAlignment="Center"/>
+                        </Grid>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4" Margin="0,6,0,0">
+                            <Button Content="▶ 启动" Classes="success small"
+                                    Command="{Binding $parent[Window].DataContext.StartFrontendCommand}"
+                                    IsEnabled="{Binding $parent[Window].DataContext.IsFrontendRunning, Converter={x:Static BoolConverters.Not}}"/>
+                            <Button Content="■ 停止" Classes="danger small"
+                                    Command="{Binding $parent[Window].DataContext.StopFrontendCommand}"
+                                    IsEnabled="{Binding $parent[Window].DataContext.IsFrontendRunning}"/>
+                            <Button Content="构建" Classes="warning small"
+                                    Command="{Binding $parent[Window].DataContext.BuildFrontendCommand}"
+                                    IsEnabled="{Binding $parent[Window].DataContext.IsBuildingFrontend, Converter={x:Static BoolConverters.Not}}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- === 行3: 属性标签 + 端口 + 路径 === -->
+            <Border Grid.Row="2" Classes="divider"/>
+
+            <Grid Grid.Row="3" ColumnDefinitions="Auto,*" Margin="0,4,0,0">
+                <!-- 左：属性标签组 -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+                    <Border Background="#1565C0" CornerRadius="4" Padding="6,3">
+                        <TextBlock Text="{Binding BackendType}" Foreground="White" FontSize="11"/>
+                    </Border>
+                    <Border Background="#00897B" CornerRadius="4" Padding="6,3">
+                        <TextBlock Text="{Binding FrontendType}" Foreground="White" FontSize="11"/>
+                    </Border>
+                    <Border Background="#546E7A" CornerRadius="4" Padding="6,3">
+                        <TextBlock Text="{Binding FrontendPackageManager}" Foreground="White" FontSize="11"/>
+                    </Border>
+
+                    <!-- dotnet 条件标签 -->
+                    <Border Background="#E8A317" CornerRadius="4" Padding="6,3"
+                            IsVisible="{Binding DotnetSelfContained}">
+                        <TextBlock Text="自包含" FontSize="11" Foreground="White"/>
+                    </Border>
+                    <Border Background="#2196F3" CornerRadius="4" Padding="6,3"
+                            IsVisible="{Binding DotnetSingleFile}">
+                        <TextBlock Text="单文件" FontSize="11" Foreground="White"/>
+                    </Border>
+                    <Border Background="#9C27B0" CornerRadius="4" Padding="6,3"
+                            IsVisible="{Binding DotnetAot}">
+                        <TextBlock Text="AOT" FontSize="11" Foreground="White"/>
+                    </Border>
+                    <Border Background="#F44336" CornerRadius="4" Padding="6,3"
+                            IsVisible="{Binding DotnetTrimmed}">
+                        <TextBlock Text="裁剪" FontSize="11" Foreground="White"/>
+                    </Border>
+                    <Border Background="#4CAF50" CornerRadius="4" Padding="6,3"
+                            IsVisible="{Binding DotnetEnableSsl}">
+                        <TextBlock Text="SSL" FontSize="11" Foreground="White"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- 右：端口+路径信息 -->
+                <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="后端 " Classes="muted"/>
+                            <TextBlock Text="{Binding BackendPort}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="前端 " Classes="muted"/>
+                            <TextBlock Text="{Binding FrontendPort}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="配置 " Classes="muted"/>
+                            <TextBlock Text="{Binding BuildConfiguration}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="模式 " Classes="muted"/>
+                            <TextBlock Text="{Binding DotnetRunMode}" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="{Binding DotnetProjectPath}" Classes="muted" Margin="0,4,0,0"
+                               TextTrimming="CharacterEllipsis" MaxWidth="350"/>
+                    <TextBlock Text="{Binding FrontendPath}" Classes="muted" Margin="0,2,0,0"
+                               TextTrimming="CharacterEllipsis" MaxWidth="350"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

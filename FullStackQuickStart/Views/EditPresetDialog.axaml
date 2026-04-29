@@ -1,0 +1,198 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FullStackQuickStart.Core.ViewModels"
+             xmlns:models="using:FullStackQuickStart.Core.Models"
+             mc:Ignorable="d" d:DesignWidth="580" d:DesignHeight="580"
+             x:Class="FullStackQuickStart.Views.EditPresetDialog"
+             x:DataType="vm:MainViewModel">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Border Background="#80000000" IsVisible="{Binding IsEditing}">
+        <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                Width="580" MaxHeight="580" Padding="20" VerticalAlignment="Center" HorizontalAlignment="Center"
+                CornerRadius="12">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <!-- 标题 -->
+                <TextBlock Grid.Row="0" Text="编辑预设" Classes="h2" Margin="0,0,0,16"/>
+
+                <ScrollViewer Grid.Row="1">
+                    <StackPanel Spacing="8">
+
+                        <!-- ========== 基础信息 ========== -->
+                        <Border Classes="card-compact">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="基础信息" Classes="h3" Foreground="{DynamicResource SystemAccentColor}"/>
+                                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="预设名称" VerticalAlignment="Center"/>
+                                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding EditingPreset.Name}"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="后端类型" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                    <ComboBox Grid.Row="1" Grid.Column="1" SelectedItem="{Binding EditingPreset.BackendType}"
+                                              HorizontalAlignment="Stretch" Margin="0,8,0,0">
+                                        <models:BackendType>DotNet</models:BackendType>
+                                        <models:BackendType>Python</models:BackendType>
+                                        <models:BackendType>Go</models:BackendType>
+                                        <models:BackendType>NodeJs</models:BackendType>
+                                    </ComboBox>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="后端项目" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                    <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                        <TextBox Grid.Column="0" Text="{Binding EditingPreset.DotnetProjectPath}" IsReadOnly="True"/>
+                                        <Button Grid.Column="1" Content="..." Width="36" Margin="4,0,0,0"
+                                                Command="{Binding BrowseDotnetProjectCommand}" Classes="ghost"/>
+                                    </Grid>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="前端目录" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                    <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                        <TextBox Grid.Column="0" Text="{Binding EditingPreset.FrontendPath}" IsReadOnly="True"/>
+                                        <Button Grid.Column="1" Content="..." Width="36" Margin="4,0,0,0"
+                                                Command="{Binding BrowseFrontendCommand}" Classes="ghost"/>
+                                    </Grid>
+
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="包管理器" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                    <ComboBox Grid.Row="4" Grid.Column="1" SelectedItem="{Binding EditingPreset.FrontendPackageManager}"
+                                              HorizontalAlignment="Stretch" Margin="0,8,0,0">
+                                        <models:FrontendPackageManager>Npm</models:FrontendPackageManager>
+                                        <models:FrontendPackageManager>Yarn</models:FrontendPackageManager>
+                                        <models:FrontendPackageManager>Pnpm</models:FrontendPackageManager>
+                                        <models:FrontendPackageManager>Bun</models:FrontendPackageManager>
+                                    </ComboBox>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ========== 后端配置 ========== -->
+                        <Border Classes="card-compact">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="后端配置" Classes="h3" Foreground="#1565C0"/>
+                                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="运行模式"/>
+                                    <ComboBox Grid.Row="0" Grid.Column="1" SelectedItem="{Binding EditingPreset.DotnetRunMode}"
+                                              HorizontalAlignment="Stretch">
+                                        <models:DotnetRunMode>Run</models:DotnetRunMode>
+                                        <models:DotnetRunMode>Publish</models:DotnetRunMode>
+                                    </ComboBox>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="构建配置" Margin="0,8,0,0"/>
+                                    <ComboBox Grid.Row="1" Grid.Column="1" SelectedItem="{Binding EditingPreset.BuildConfiguration}"
+                                              HorizontalAlignment="Stretch" Margin="0,8,0,0">
+                                        <x:String>Debug</x:String>
+                                        <x:String>Release</x:String>
+                                    </ComboBox>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="后端端口" Margin="0,8,0,0"/>
+                                    <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding EditingPreset.BackendPort}"
+                                                   Minimum="1" Maximum="65535" Margin="0,8,0,0"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="HTTPS" Margin="0,8,0,0"/>
+                                    <CheckBox Grid.Row="3" Grid.Column="1" IsChecked="{Binding EditingPreset.DotnetEnableSsl}"
+                                              Content="启用" Margin="0,8,0,0"/>
+
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Profile" Margin="0,8,0,0"/>
+                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding EditingPreset.DotnetLaunchProfile}"
+                                             PlaceholderText="留空使用默认" Margin="0,8,0,0"/>
+
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="目标框架" Margin="0,8,0,0"/>
+                                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding EditingPreset.DotnetTargetFramework}"
+                                             PlaceholderText="net10.0" Margin="0,8,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ========== 发布选项 ========== -->
+                        <Border Classes="card-compact">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="发布选项" Classes="h3" Foreground="#E65100"/>
+                                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                                    <CheckBox Grid.Row="0" Grid.Column="0" Content="自包含部署"
+                                              IsChecked="{Binding EditingPreset.DotnetSelfContained}"/>
+                                    <CheckBox Grid.Row="0" Grid.Column="1" Content="单文件发布"
+                                              IsChecked="{Binding EditingPreset.DotnetSingleFile}"/>
+
+                                    <CheckBox Grid.Row="1" Grid.Column="0" Content="裁剪程序集"
+                                              IsChecked="{Binding EditingPreset.DotnetTrimmed}" Margin="0,6,0,0"/>
+                                    <CheckBox Grid.Row="1" Grid.Column="1" Content="Native AOT"
+                                              IsChecked="{Binding EditingPreset.DotnetAot}" Margin="0,6,0,0"/>
+
+                                    <CheckBox Grid.Row="2" Grid.Column="0" Content="ReadyToRun"
+                                              IsChecked="{Binding EditingPreset.DotnetReadyToRun}" Margin="0,6,0,0"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="目标运行时" Margin="0,10,0,0"/>
+                                    <ComboBox Grid.Row="3" Grid.Column="1" SelectedItem="{Binding EditingPreset.DotnetRuntimeIdentifier}"
+                                              HorizontalAlignment="Stretch" Margin="0,10,0,0">
+                                        <models:DotnetRuntimeIdentifier>None</models:DotnetRuntimeIdentifier>
+                                        <models:DotnetRuntimeIdentifier>WinX64</models:DotnetRuntimeIdentifier>
+                                        <models:DotnetRuntimeIdentifier>WinX86</models:DotnetRuntimeIdentifier>
+                                        <models:DotnetRuntimeIdentifier>WinArm64</models:DotnetRuntimeIdentifier>
+                                        <models:DotnetRuntimeIdentifier>LinuxX64</models:DotnetRuntimeIdentifier>
+                                        <models:DotnetRuntimeIdentifier>LinuxArm64</models:DotnetRuntimeIdentifier>
+                                        <models:DotnetRuntimeIdentifier>OsxX64</models:DotnetRuntimeIdentifier>
+                                        <models:DotnetRuntimeIdentifier>OsxArm64</models:DotnetRuntimeIdentifier>
+                                    </ComboBox>
+
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="输出目录" Margin="0,8,0,0"/>
+                                    <Grid Grid.Row="4" Grid.Column="1" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                        <TextBox Grid.Column="0" Text="{Binding EditingPreset.DotnetPublishOutputPath}" IsReadOnly="True"
+                                                  PlaceholderText="留空默认"/>
+                                        <Button Grid.Column="1" Content="..." Width="36" Margin="4,0,0,0"
+                                                Command="{Binding BrowsePublishOutputCommand}" Classes="ghost"/>
+                                    </Grid>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ========== 前端配置 ========== -->
+                        <Border Classes="card-compact">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="前端配置" Classes="h3" Foreground="#00897B"/>
+                                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="前端类型"/>
+                                    <ComboBox Grid.Row="0" Grid.Column="1" SelectedItem="{Binding EditingPreset.FrontendType}"
+                                              HorizontalAlignment="Stretch">
+                                        <models:FrontendType>Vue</models:FrontendType>
+                                        <models:FrontendType>React</models:FrontendType>
+                                    </ComboBox>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="前端端口" Margin="0,8,0,0"/>
+                                    <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding EditingPreset.FrontendPort}"
+                                                   Minimum="1" Maximum="65535" Margin="0,8,0,0"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="启动命令" Margin="0,8,0,0"/>
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding EditingPreset.FrontendCustomStartCommand}"
+                                             PlaceholderText="留空自动生成" Margin="0,8,0,0"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="构建命令" Margin="0,8,0,0"/>
+                                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding EditingPreset.FrontendBuildCommand}"
+                                             PlaceholderText="留空默认 build" Margin="0,8,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ========== 其他选项 ========== -->
+                        <Border Classes="card-compact">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="其他选项" Classes="h3" Foreground="#546E7A"/>
+                                <CheckBox Content="启动时自动运行" IsChecked="{Binding EditingPreset.AutoStartOnLaunch}"/>
+                                <CheckBox Content="启动后打开浏览器" IsChecked="{Binding EditingPreset.OpenBrowserOnStart}"/>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- 底部按钮 -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                    <Button Content="保存" Command="{Binding SavePresetCommand}"
+                            Classes="primary" Padding="24,8"/>
+                    <Button Content="取消" Command="{Binding CancelEditCommand}"
+                            Classes="ghost" Margin="10,0,0,0" Padding="24,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

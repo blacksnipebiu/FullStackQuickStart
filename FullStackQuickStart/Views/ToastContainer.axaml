@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FullStackQuickStart.Core.ViewModels"
+             xmlns:models="using:FullStackQuickStart.Core.Models"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="100"
+             x:Class="FullStackQuickStart.Views.ToastContainer"
+             x:DataType="vm:MainViewModel">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <ItemsControl ItemsSource="{Binding Toasts}"
+                  VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,20">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:ToastItem">
+                <Border Background="{DynamicResource SystemAccentColor}"
+                        CornerRadius="5" Padding="20,12" Margin="0,0,0,8"
+                        MinWidth="200">
+                    <TextBlock Text="{Binding Message}" 
+                               Foreground="{DynamicResource SystemAccentForegroundBrush}"
+                               HorizontalAlignment="Center"/>
+                </Border>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

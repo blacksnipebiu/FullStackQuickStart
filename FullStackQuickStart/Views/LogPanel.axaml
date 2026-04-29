@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FullStackQuickStart.Core.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="300"
+             x:Class="FullStackQuickStart.Views.LogPanel"
+             x:DataType="vm:MainViewModel">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <TabControl SelectedIndex="{Binding ActiveLogTab}"
+                Background="Transparent" BorderThickness="0">
+        <!-- 后端日志 -->
+        <TabItem Header="后端">
+            <Grid RowDefinitions="Auto,*">
+                <Button Grid.Row="0" Content="清空" Classes="ghost small" HorizontalAlignment="Right"
+                        Command="{Binding ClearBackendLogCommand}" Margin="0,4"/>
+                <ScrollViewer Grid.Row="1">
+                    <TextBox Text="{Binding BackendLog}" Classes="log" TextWrapping="NoWrap"/>
+                </ScrollViewer>
+            </Grid>
+        </TabItem>
+        <!-- 前端日志 -->
+        <TabItem Header="前端">
+            <Grid RowDefinitions="Auto,*">
+                <Button Grid.Row="0" Content="清空" Classes="ghost small" HorizontalAlignment="Right"
+                        Command="{Binding ClearFrontendLogCommand}" Margin="0,4"/>
+                <ScrollViewer Grid.Row="1">
+                    <TextBox Text="{Binding FrontendLog}" Classes="log" TextWrapping="NoWrap"/>
+                </ScrollViewer>
+            </Grid>
+        </TabItem>
+        <!-- 发布日志 -->
+        <TabItem Header="发布">
+            <Grid RowDefinitions="Auto,*">
+                <Button Grid.Row="0" Content="清空" Classes="ghost small" HorizontalAlignment="Right"
+                        Command="{Binding ClearPublishLogCommand}" Margin="0,4"/>
+                <ScrollViewer Grid.Row="1">
+                    <TextBox Text="{Binding PublishLog}" Classes="log" TextWrapping="NoWrap"/>
+                </ScrollViewer>
+            </Grid>
+        </TabItem>
+        <!-- 构建日志 -->
+        <TabItem Header="构建">
+            <Grid RowDefinitions="Auto,*">
+                <Button Grid.Row="0" Content="清空" Classes="ghost small" HorizontalAlignment="Right"
+                        Command="{Binding ClearBuildLogCommand}" Margin="0,4"/>
+                <ScrollViewer Grid.Row="1">
+                    <TextBox Text="{Binding BuildLog}" Classes="log" TextWrapping="NoWrap"/>
+                </ScrollViewer>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>

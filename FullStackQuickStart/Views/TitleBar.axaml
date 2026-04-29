@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FullStackQuickStart.Core.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="48"
+             x:Class="FullStackQuickStart.Views.TitleBar"
+             x:DataType="vm:MainViewModel">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Border Background="{DynamicResource SystemAccentColor}" Padding="16,8">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+            <!-- Logo + 标题 -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                <Path Data="M12,2 L15,8 L22,9 L17,14 L18,21 L12,18 L6,21 L7,14 L2,9 L9,8 Z"
+                      Fill="{DynamicResource SystemAccentForegroundBrush}"
+                      Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center"/>
+                <TextBlock Text="FullStackQuickStart" FontSize="16" FontWeight="Bold"
+                           Foreground="{DynamicResource SystemAccentForegroundBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding AppVersion}" FontSize="11"
+                           Foreground="{DynamicResource SystemAccentForegroundBrush}" Opacity="0.6" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- 操作按钮：核心 + 次要 -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
+                <!-- 核心操作 -->
+                <Button Content="＋ 新建" Command="{Binding AddPresetCommand}"
+                        Background="{DynamicResource SystemAccentColorLight2}"
+                        Foreground="{DynamicResource SystemAccentForegroundBrush}"
+                        FontWeight="SemiBold" Padding="12,5"/>
+                <Button Content="编辑" Command="{Binding EditPresetCommand}"
+                        IsEnabled="{Binding SelectedPreset, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Foreground="{DynamicResource SystemAccentForegroundBrush}"
+                        Padding="10,5"/>
+                <Button Content="删除" Command="{Binding DeletePresetCommand}"
+                        IsEnabled="{Binding SelectedPreset, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Foreground="{DynamicResource SystemAccentForegroundBrush}"
+                        Padding="10,5"/>
+
+                <!-- 分隔符 -->
+                <Border Width="1" Background="{DynamicResource SystemAccentForegroundBrush}" Opacity="0.3"
+                        Margin="6,4"/>
+
+                <!-- 次要操作 -->
+                <Button Content="克隆" Command="{Binding ClonePresetCommand}"
+                        IsEnabled="{Binding SelectedPreset, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Foreground="{DynamicResource SystemAccentForegroundBrush}" Opacity="0.85"
+                        Padding="10,5"/>
+                <Button Content="导入" Command="{Binding ImportPresetsCommand}"
+                        Foreground="{DynamicResource SystemAccentForegroundBrush}" Opacity="0.85"
+                        Padding="10,5"/>
+                <Button Content="导出" Command="{Binding ExportPresetsCommand}"
+                        IsEnabled="{Binding SelectedPreset, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Foreground="{DynamicResource SystemAccentForegroundBrush}" Opacity="0.85"
+                        Padding="10,5"/>
+
+                <!-- 分隔符 -->
+                <Border Width="1" Background="{DynamicResource SystemAccentForegroundBrush}" Opacity="0.3"
+                        Margin="6,4"/>
+
+                <Button Content="☀/🌙" Command="{Binding ToggleThemeCommand}"
+                        Foreground="{DynamicResource SystemAccentForegroundBrush}" Opacity="0.85"
+                        Padding="10,5" ToolTip.Tip="切换深色/浅色主题"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
